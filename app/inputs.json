@@ -1,0 +1,198 @@
+{
+ "title": "Mental Health Treatment Survey Model",
+ "icon": "🧠",
+ "subtitle": "Educational model on the Mental Health Dataset (survey answers). Not a screening tool.",
+ "predict_module": "mh_treatment.predict",
+ "probability_column": "probability_treatment",
+ "probability_label": "Probability of 'treatment = Yes' (model)",
+ "prediction_column": "prediction",
+ "prediction_label": "Model output",
+ "button": "Predict",
+ "how_to_get_model": "Run the notebook in notebooks/ first (it trains the models and saves models/best_model.joblib).",
+ "disclaimer": "Shows what a model learned from survey data — not a diagnosis or advice. If you are struggling, please talk to a professional.",
+ "inputs": {
+  "Gender": {
+   "type": "select",
+   "label": "Gender",
+   "options": [
+    "Male",
+    "Female"
+   ],
+   "default": "Male"
+  },
+  "Country": {
+   "type": "select",
+   "label": "Country",
+   "options": [
+    "United States",
+    "United Kingdom",
+    "Canada",
+    "Australia",
+    "Netherlands",
+    "Ireland",
+    "Germany",
+    "Sweden",
+    "India",
+    "France",
+    "Brazil",
+    "South Africa",
+    "New Zealand",
+    "Switzerland",
+    "Israel",
+    "Italy",
+    "Poland",
+    "Belgium",
+    "Russia",
+    "Singapore",
+    "Denmark",
+    "Greece",
+    "Portugal",
+    "Costa Rica",
+    "Finland",
+    "Bosnia and Herzegovina",
+    "Nigeria",
+    "Croatia",
+    "Thailand",
+    "Mexico",
+    "Moldova",
+    "Colombia",
+    "Georgia",
+    "Czech Republic",
+    "Philippines"
+   ],
+   "default": "United States"
+  },
+  "Occupation": {
+   "type": "select",
+   "label": "Occupation",
+   "options": [
+    "Housewife",
+    "Student",
+    "Corporate",
+    "Others",
+    "Business"
+   ],
+   "default": "Housewife"
+  },
+  "self_employed": {
+   "type": "select",
+   "label": "self employed",
+   "options": [
+    "No",
+    "Yes",
+    "Unknown"
+   ],
+   "default": "No"
+  },
+  "family_history": {
+   "type": "select",
+   "label": "family history",
+   "options": [
+    "No",
+    "Yes"
+   ],
+   "default": "No"
+  },
+  "Days_Indoors": {
+   "type": "select",
+   "label": "Days Indoors",
+   "options": [
+    "1-14 days",
+    "31-60 days",
+    "Go out Every day",
+    "More than 2 months",
+    "15-30 days"
+   ],
+   "default": "1-14 days"
+  },
+  "Growing_Stress": {
+   "type": "select",
+   "label": "Growing Stress",
+   "options": [
+    "Maybe",
+    "Yes",
+    "No"
+   ],
+   "default": "Maybe"
+  },
+  "Changes_Habits": {
+   "type": "select",
+   "label": "Changes Habits",
+   "options": [
+    "Yes",
+    "Maybe",
+    "No"
+   ],
+   "default": "Yes"
+  },
+  "Mental_Health_History": {
+   "type": "select",
+   "label": "Mental Health History",
+   "options": [
+    "No",
+    "Maybe",
+    "Yes"
+   ],
+   "default": "No"
+  },
+  "Mood_Swings": {
+   "type": "select",
+   "label": "Mood Swings",
+   "options": [
+    "Medium",
+    "Low",
+    "High"
+   ],
+   "default": "Medium"
+  },
+  "Coping_Struggles": {
+   "type": "select",
+   "label": "Coping Struggles",
+   "options": [
+    "No",
+    "Yes"
+   ],
+   "default": "No"
+  },
+  "Work_Interest": {
+   "type": "select",
+   "label": "Work Interest",
+   "options": [
+    "No",
+    "Maybe",
+    "Yes"
+   ],
+   "default": "No"
+  },
+  "Social_Weakness": {
+   "type": "select",
+   "label": "Social Weakness",
+   "options": [
+    "Maybe",
+    "No",
+    "Yes"
+   ],
+   "default": "Maybe"
+  },
+  "mental_health_interview": {
+   "type": "select",
+   "label": "mental health interview",
+   "options": [
+    "No",
+    "Maybe",
+    "Yes"
+   ],
+   "default": "No"
+  },
+  "care_options": {
+   "type": "select",
+   "label": "care options",
+   "options": [
+    "No",
+    "Yes",
+    "Not sure"
+   ],
+   "default": "No"
+  }
+ }
+}

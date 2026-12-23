@@ -1,9 +1,54 @@
-# Mental Health Treatment Prediction
+<div align="center">
 
-Predicting whether a survey respondent has sought mental-health treatment (`treatment` =
-Yes / No) from the 292,364-row **Mental Health Dataset**: EDA, Chi-square tests with effect
-sizes, a leakage check, **12 machine-learning models and 3 deep-learning (MLP) models**, and a
-look at what the models actually learn.
+# 🧠 Mental Health Treatment Prediction
+
+**Which survey answers go with seeking mental-health treatment?** Chi-square tests with effect sizes, a leakage check,
+12 machine-learning models and 3 Keras neural networks on 292k survey rows — and what the models really learn.
+
+[![tests](https://github.com/AziziArya/mental-health-treatment-prediction/actions/workflows/tests.yml/badge.svg)](https://github.com/AziziArya/mental-health-treatment-prediction/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![CatBoost](https://img.shields.io/badge/CatBoost-FFCC00)
+![Keras](https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+
+<img src="docs/social-preview.png" alt="Mental Health Treatment Prediction — overview" width="760">
+
+</div>
+
+## ✨ At a glance
+
+| | |
+|---|---|
+| **Best model** | CatBoost — test ROC-AUC **0.879**, accuracy 78.5 %, F1 0.803 |
+| **Honest evaluation** | group split: identical answer rows never appear in both train and test |
+| **Key finding** | the data holds only **201** distinct answer profiles; a simple profile-rate lookup matches the best model |
+| **Try it** | `streamlit run app/streamlit_app.py` (see Demo below) |
+
+## 🖥️ Demo
+
+<img src="docs/figures/app_demo.png" alt="Streamlit demo app" width="520">
+
+An interactive Streamlit app: fill in the inputs, get the model's probability and prediction.
+
+```bash
+pip install -r requirements-app.txt
+# once: run notebooks/mental_health_treatment_prediction.ipynb (about 30 min on CPU) — it saves models/best_model.joblib
+streamlit run app/streamlit_app.py
+```
+
+## 🔍 How it works
+
+```mermaid
+flowchart LR
+A["292,364 survey rows"] --> B["Cleaning<br/>missing values · answer keys"]
+    B --> C["EDA + statistical tests"]
+    B --> D["Pipeline<br/>one-hot"]
+    D --> E["12 ML models + 3 Keras MLPs"]
+    E --> F["Group CV ROC-AUC<br/>→ best model"]
+    F --> G["Test set once · predict CLI · Streamlit app"]
+```
 
 > 🇮🇷 خلاصه‌ی فارسی در [انتهای همین فایل](#فارسی) آمده است.
 
@@ -99,9 +144,20 @@ Dataset: *Mental Health Dataset*, Zenodo, DOI
 [10.5281/zenodo.11203863](https://doi.org/10.5281/zenodo.11203863) — CC BY 4.0 (not included in
 the repository). Code: see [LICENSE](LICENSE).
 
+## 👤 Author
+
+**Arya Azizi** — AI & ML engineer · [aryahub.ir](https://aryahub.ir) · [GitHub](https://github.com/AziziArya)
+
+If this project is useful to you, a ⭐ helps others find it.
+
+## License
+
+Code: [MIT](LICENSE) © Arya Azizi. The dataset is not included; it is licensed CC BY 4.0 by its authors (see `data/README.md`).
+
 ---
 
 <a id="فارسی"></a>
+
 ## فارسی
 
 **پیش‌بینی مراجعه برای درمان سلامت روان.** روی داده‌ی ۲۹۲ هزار ردیفی یک نظرسنجی، EDA، آزمون‌های
